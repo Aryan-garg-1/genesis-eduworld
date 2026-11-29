@@ -48,7 +48,7 @@
   if (form) {
     var q = new URLSearchParams(location.search);
     var as = q.get("as"), prog = q.get("program");
-    if (as && form.as) form.as.value = as;
+    if (as && form.elements.enquiring_as) form.elements.enquiring_as.value = as;
     if (prog && form.program) {
       var found = false;
       $$("option", form.program).forEach(function (o) { if (o.value === prog) { o.selected = true; found = true; } });
@@ -81,14 +81,14 @@
       chk("phone", !phone && !email ? "Please enter a phone number or an email address."
         : phone && (digits.length < 10 || digits.length > 13) ? "Enter a valid phone number (10 digits, or with +91)." : "");
       chk("email", email && !emailOk ? "Enter a valid email address, or leave it blank if you gave a phone number." : "");
-      chk("as", form.as.value ? "" : "Please choose who is enquiring.");
+      chk("enquiring_as", form.elements.enquiring_as.value ? "" : "Please choose who is enquiring.");
       chk("consent", form.consent.checked ? "" : "Please tick the box so we know we may contact you.");
       if (!ok) { first.focus(); status.className = "status"; return; }
 
       var data = {
-        name: name, phone: phone, email: email, enquiring_as: form.as.selectedOptions[0].text,
+        name: name, phone: phone, email: email, enquiring_as: form.elements.enquiring_as.selectedOptions[0].text,
         program: form.program.value || "Not specified", message: form.message.value.trim() || "(no message)", consent: "Yes",
-        _subject: "New website enquiry from " + name + " (" + form.as.selectedOptions[0].text + ")",
+        _subject: "New website enquiry from " + name + " (" + form.elements.enquiring_as.selectedOptions[0].text + ")",
         _template: "table", _captcha: "false", _honey: form.elements["_honey"] ? form.elements["_honey"].value : ""
       };
       if (data._honey) { return; } // spam bot filled the hidden field
@@ -124,6 +124,16 @@
           })
           .catch(function (err) {
             if (window.console) console.error("Enquiry form error:", err);
+            if (!(err && err.fromService)) {
+              // Could not reach the service from the page (network, blocker, CORS): send as a normal form post instead.
+              try {
+                form.elements["_subject"].value = data._subject;
+                form.elements["_next"].value = new URL("thank-you.html", location.href).href;
+                form.elements["_honey"].value = "";
+                HTMLFormElement.prototype.submit.call(form);
+                return;
+              } catch (e2) { /* fall through to the message below */ }
+            }
             var why = err && err.fromService ? "<p><small>Reason from the form service: " + esc(err.message) + "</small></p>" : "";
             show("bad", "We could not send your enquiry automatically",
               why + "<p>Nothing has been sent yet. You can send the same details by email in one tap:</p>" +
