@@ -105,7 +105,10 @@
         var sub = $("button[type=submit]", form); sub.disabled = true; sub.textContent = "Sending…";
         var ctrl = ("AbortController" in window) ? new AbortController() : null;
         var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
-        fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined })
+        // Send as multipart form data (a "simple" request: no CORS preflight), skipping empty fields.
+        var payload = new FormData();
+        Object.keys(data).forEach(function (k) { if (data[k] !== "" || k === "_honey") payload.append(k, data[k]); });
+        fetch(C.formEndpoint, { method: "POST", headers: { "Accept": "application/json" }, body: payload, signal: ctrl ? ctrl.signal : undefined })
           .then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
           })
