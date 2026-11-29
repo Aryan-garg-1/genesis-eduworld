@@ -3,6 +3,11 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  // Show clean addresses: /about instead of /about.html (GitHub Pages serves both)
+  if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && window.history && history.replaceState) {
+    history.replaceState(null, "", location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "") + location.search + location.hash);
+  }
+
   if (C.REVIEW_FLAGS) document.documentElement.classList.add("show-flags");
 
   // Header shadow + gentle reveal
@@ -128,7 +133,7 @@
               // Could not reach the service from the page (network, blocker, CORS): send as a normal form post instead.
               try {
                 form.elements["_subject"].value = data._subject;
-                form.elements["_next"].value = new URL("thank-you.html", location.href).href;
+                form.elements["_next"].value = new URL("thank-you", location.href).href;
                 form.elements["_honey"].value = "";
                 HTMLFormElement.prototype.submit.call(form);
                 return;
