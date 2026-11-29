@@ -14,11 +14,12 @@ window.GE_CONFIG = {
   // Enquiry form delivery: enquiries are emailed to genesiseduworld@gmail.com via
   // FormSubmit (free, no account). ONE-TIME SETUP: after the site is live, submit the
   // form once yourself and click the "Activate Form" link FormSubmit emails to that
-  // Gmail inbox (check Spam too). If this is empty, the form falls back to a prefilled email.
+  // Gmail inbox (check Spam too). If the browser cannot reach FormSubmit directly, the
+  // form falls back to a normal form post (contact.html -> formsubmit.co -> thank-you.html).
+  // If this is empty, the form offers a prefilled email instead.
   formEndpoint: "https://formsubmit.co/ajax/genesiseduworld@gmail.com",
 
   // Shows yellow "needs confirmation" notes and "temporary image" tags.
   // Set to false to hide them all for launch.
   REVIEW_FLAGS: false
 };
-
