@@ -39,7 +39,7 @@
 <ul class="ticks"><li>Your name and a phone number or email</li><li>Whether you are a student or job seeker, parent, school or college, or employer</li><li>The program or service you are interested in</li><li>Your location, so we know if we can help</li></ul>
 </div>
 
-<form class="enq" id="enquiry-form" novalidate aria-labelledby="enquiry">
+<form class="enq" id="enquiry-form" novalidate aria-labelledby="enquiry" action="https://formsubmit.co/genesiseduworld@gmail.com" method="POST">
 <h2 id="enquiry" style="font-size:1.6rem">Send an enquiry</h2>
 <p class="fine">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr" style="position:absolute;left:-999px">with an asterisk</span> are required. Give a phone number, an email, or both.</p>
 <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><div class="err" id="e-name"></div></div>
@@ -48,11 +48,12 @@
 <div class="field"><label for="f-email">Email address <span class="hint">Optional if you gave a phone number</span></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><div class="err" id="e-email"></div></div>
 </div>
 <div class="field"><label for="f-as">I am enquiring as <span class="req" aria-hidden="true">*</span></label>
-<select id="f-as" name="as" required aria-describedby="e-as"><option value="">Choose one…</option><option value="seeker">Student / job seeker</option><option value="parent">Parent</option><option value="institution">School / college</option><option value="employer">Employer / partner</option><option value="other">Other</option></select><div class="err" id="e-as"></div></div>
+<select id="f-as" name="enquiring_as" required aria-describedby="e-as"><option value="">Choose one…</option><option value="seeker">Student / job seeker</option><option value="parent">Parent</option><option value="institution">School / college</option><option value="employer">Employer / partner</option><option value="other">Other</option></select><div class="err" id="e-as"></div></div>
 <div class="field"><label for="f-program">Program or service of interest</label>
 <select id="f-program" name="program"><option value="">Not sure yet</option><option value="Skill Development">Skill Development</option><option value="Employability Enhancement">Employability Enhancement</option><option value="Career Guidance">Career Guidance</option><option value="Interview Preparation">Interview Preparation</option><option value="Soft Skills Training">Soft Skills Training</option><option value="Communication Skills">Communication Skills</option><option value="Public Speaking">Public Speaking</option><option value="Personality Development">Personality Development</option><option value="Leadership Development">Leadership Development</option><option value="Motivational Sessions">Motivational Sessions</option><option value="Life Skills">Life Skills</option><option value="Digital Awareness">Digital Awareness</option><option value="Placement Assistance">Placement Assistance</option></select></div>
 <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell us a little about what you are looking for."></textarea></div>
 <div class="field"><div class="check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent"><label for="f-consent">I agree that Genesis Eduworld may contact me about this enquiry. <span class="req" aria-hidden="true">*</span></label></div><div class="err" id="e-consent"></div></div>
+<input type="hidden" name="_subject" value="New website enquiry"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://www.genesiseduworld.in/thank-you.html">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="btn btn-primary" type="submit">Send enquiry</button>
 <div id="form-status" class="status" role="status" aria-live="polite"></div>
 
